@@ -10,7 +10,7 @@ export const site = {
   legalName: 'North Realty Group TX',
   tagline: 'Your McKinney, Texas Real Estate Insiders',
   // Used for canonical/OG/JSON-LD. MUST match astro.config.mjs `site`.
-  url: 'https://www.mckinneytxliving.com',
+  url: 'https://movetomckinney.com',
   agent: {
     name: 'Jason Northcutt',
     title: 'REALTOR®, North Realty Group TX',

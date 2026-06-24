@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 // It is used to generate absolute URLs for canonical tags, sitemap.xml,
 // Open Graph images, and JSON-LD structured data.
 export default defineConfig({
-  site: 'https://www.mckinneytxliving.com',
+  site: 'https://movetomckinney.com',
   trailingSlash: 'ignore',
   integrations: [
     sitemap({

@@ -36,14 +36,28 @@ posts), Privacy, custom 404.
 terracotta accent, Fraunces display + Hanken Grotesk body. Mobile-first throughout
 (48px tap targets, hamburger nav, fluid type, `prefers-reduced-motion` respected).
 
+## Deployment (Hostinger via Git)
+
+Hostinger's Git deployment pulls files but does **not** run a build — so it can't
+serve the raw Astro source. Instead, a GitHub Action (`.github/workflows/deploy.yml`)
+builds the site on every push to `main` and publishes the static output to a
+**`hostinger-deploy`** branch. That branch contains only pre-built HTML/CSS/JS.
+
+**In Hostinger (hPanel → Git):**
+1. Add the repository: `https://github.com/north40land/movetomckinney.git`
+2. Set the branch to **`hostinger-deploy`** (NOT `main`)
+3. Set the deploy directory to your domain's `public_html`
+4. Enable **Auto-Deployment** and copy the webhook URL into the GitHub repo
+   (Settings → Webhooks) so each push redeploys automatically.
+
+The production domain is set to `https://movetomckinney.com`. Point that domain at
+Hostinger and the static build will be served as-is.
+
 ## ⚠️ Before you go live — replace placeholders
 
-All centralized in **`src/data/site.ts`** and **`astro.config.mjs`**:
+All centralized in **`src/data/site.ts`**:
 
-1. **Domain** — set the real domain in `astro.config.mjs` (`site:`) AND `src/data/site.ts`
-   (`url:`). Also update the `Sitemap:` line in `public/robots.txt` and the URLs in
-   `public/llms.txt`. (Currently a placeholder: `mckinneytxliving.com`.)
-2. **Phone number** — `site.agent.phone` / `phoneDisplay` are placeholders.
+1. **Phone number** — `site.agent.phone` / `phoneDisplay` are placeholders.
 3. **Office address** — confirm `site.office` street address.
 4. **Social URLs** — verify `site.social` links.
 5. **Images** — add real files: `/public/images/og/default.jpg` (1200×630 OG image),
