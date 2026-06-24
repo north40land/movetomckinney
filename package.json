@@ -1,0 +1,18 @@
+{
+  "name": "mckinney-real-estate",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Hyperlocal McKinney, Texas real estate website — North Realty Group TX",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.18",
+    "@astrojs/sitemap": "3.2.1",
+    "astro": "^4.16.18"
+  }
+}

@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { webPageSchema, breadcrumbSchema, faqSchema } from '../data/schema';
+
+const title = 'Buying a Home in McKinney, TX | Buyer’s Guide';
+const description =
+  'A step-by-step guide to buying a home in McKinney, Texas — from pre-approval and neighborhood selection to new construction, school zones, and closing. Local expertise from North Realty Group TX.';
+
+const steps = [
+  { n: '01', h: 'Get pre-approved', p: 'Know your real budget and strengthen your offer. We connect you with trusted local lenders who close on time.' },
+  { n: '02', h: 'Define your McKinney', p: 'Commute, schools, lot size, new vs. resale, HOA tolerance — we translate your life into the right neighborhoods.' },
+  { n: '03', h: 'Tour with insight', p: 'We tell you the honest story: resale risk, traffic, flood plain, builder reputation, and what a home should really sell for.' },
+  { n: '04', h: 'Write a winning offer', p: 'Sharp pricing strategy and terms that protect you — whether it’s a multiple-offer resale or a builder contract.' },
+  { n: '05', h: 'Inspect & negotiate', p: 'We line up reputable inspectors and negotiate repairs or credits so you buy with confidence.' },
+  { n: '06', h: 'Close & get keys', p: 'We manage the timeline, the title company, and the final walkthrough so closing day is smooth.' },
+];
+
+const faqs = [
+  { q: 'How much do I need for a down payment in McKinney?', a: 'It depends on your loan. Conventional loans can go as low as 3–5% down, FHA around 3.5%, and VA loans 0% for eligible buyers. On a median McKinney home in the high $400,000s, that can range from roughly $15,000 to the low $20,000s plus closing costs. We’ll connect you with a lender to run exact numbers.' },
+  { q: 'Should I buy new construction or a resale home in McKinney?', a: 'New construction offers warranties, modern layouts, and builder incentives, but list prices are often firm and timelines can slip. Resale homes can offer mature trees, established neighborhoods, and negotiating room. Critically, builders’ on-site reps represent the builder — having your own agent (at no cost to you) levels the field. We help you weigh both.' },
+  { q: 'Do I pay my buyer’s agent in McKinney?', a: 'Agent compensation is negotiable and should be discussed up front. In many transactions the seller or builder contributes toward buyer-agent compensation, but this varies by deal. We’ll explain exactly how it works for your situation before you tour anything.' },
+  { q: 'How competitive is the McKinney market for buyers?', a: 'It varies by price point and neighborhood. Well-priced homes under the median in desirable school zones can still move quickly with multiple offers, while higher-end and new-construction segments give buyers more room. A current market report for your target area is the best guide.' },
+];
+
+const schemas = [
+  webPageSchema({ title, description, path: '/buyers' }),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Buyers', path: '/buyers' }]),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <PageHero
+    eyebrow="For Buyers"
+    title="Buy in McKinney with confidence."
+    lede="Buying a home is the biggest purchase most people ever make. You deserve an agent who knows McKinney street by street — and who works for you, not the builder or the listing agent."
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'Buyers' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">The Process</p>
+      <h2>Your path to the right McKinney home</h2>
+      <div class="steps">
+        {steps.map((s) => (
+          <div class="step card">
+            <span class="step-num">{s.n}</span>
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} heading="McKinney Home Buyer FAQs" />
+  <CtaBand heading="Ready to start your McKinney home search?" />
+</BaseLayout>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .step { padding: 1.75rem; }
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--clay);
+    font-weight: 600;
+  }
+  .step h3 { font-size: var(--step-1); margin: 0.5rem 0 0.65rem; }
+  .step p { color: var(--ink-soft); font-size: 0.97rem; }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 980px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+</style>

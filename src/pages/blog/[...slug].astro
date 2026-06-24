@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../data/site';
+import { breadcrumbSchema, faqSchema } from '../../data/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+const path = `/blog/${post.slug}`;
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  author: { '@type': 'Person', name: post.data.author },
+  publisher: {
+    '@type': 'Organization',
+    name: site.legalName,
+    logo: { '@type': 'ImageObject', url: new URL('/images/logo.png', site.url).href },
+  },
+  mainEntityOfPage: new URL(path, site.url).href,
+  articleSection: post.data.category,
+};
+
+const schemas = [
+  articleSchema,
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Journal', path: '/blog' },
+    { name: post.data.title, path },
+  ]),
+  ...(post.data.faqs ? [faqSchema(post.data.faqs)] : []),
+];
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  schemas={schemas}
+>
+  <article class="post">
+    <header class="post-header">
+      <div class="wrap wrap--narrow">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span>
+          <a href="/blog">Journal</a> <span aria-hidden="true">/</span>
+          <span>{post.data.category}</span>
+        </nav>
+        <p class="eyebrow">{post.data.category}</p>
+        <h1>{post.data.title}</h1>
+        <p class="post-meta">
+          By {post.data.author} ·
+          <time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time>
+        </p>
+      </div>
+    </header>
+
+    <div class="wrap wrap--narrow post-content">
+      <Content />
+    </div>
+  </article>
+
+  {post.data.faqs && <Faq faqs={post.data.faqs} heading="Related Questions" />}
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .post-header {
+    background: linear-gradient(180deg, var(--cream), var(--bone));
+    padding-block: clamp(2rem, 1.5rem + 4vw, 4rem) clamp(1.5rem, 1.25rem + 2vw, 2.5rem);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .post-header h1 { margin: 1rem 0; }
+  .crumbs { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 1.25rem; }
+  .crumbs a { color: var(--clay-deep); text-decoration: none; }
+  .crumbs span[aria-hidden] { margin: 0 0.5rem; color: var(--line); }
+  .post-meta { color: var(--ink-soft); font-size: 0.92rem; }
+
+  .post-content { padding-block: clamp(2.5rem, 2rem + 3vw, 4rem); }
+  .post-content :global(h2) { font-size: var(--step-2); margin: 2.5rem 0 1rem; }
+  .post-content :global(h3) { font-size: var(--step-1); margin: 2rem 0 0.75rem; }
+  .post-content :global(p) { margin-bottom: 1.25rem; color: var(--ink); line-height: 1.7; }
+  .post-content :global(ul) { margin: 0 0 1.5rem 1.25rem; display: grid; gap: 0.6rem; }
+  .post-content :global(li) { color: var(--ink); padding-left: 0.35rem; }
+  .post-content :global(a) { font-weight: 500; }
+  .post-content :global(strong) { color: var(--forest-deep); }
+</style>

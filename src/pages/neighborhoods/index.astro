@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NeighborhoodCard from '../../components/NeighborhoodCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { neighborhoods } from '../../data/site';
+import { webPageSchema, breadcrumbSchema } from '../../data/schema';
+
+const title = 'McKinney, TX Neighborhoods | Guides to Where to Live';
+const description =
+  'In-depth guides to McKinney’s best neighborhoods — Stonebridge Ranch, Craig Ranch, Adriatica Village, historic downtown, and Tucker Hill. Compare prices, schools, vibe, and lifestyle.';
+
+const schemas = [
+  webPageSchema({ title, description, path: '/neighborhoods', type: 'CollectionPage' }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Neighborhoods', path: '/neighborhoods' },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span>Neighborhoods</span>
+      </nav>
+      <p class="eyebrow">Where to Live</p>
+      <h1>McKinney Neighborhood Guides</h1>
+      <p class="lede">
+        McKinney isn't one market — it's a dozen. Master-planned resorts, a walkable
+        historic core, a Croatian-inspired village, golf communities, and front-porch
+        towns within a town. Here's the honest breakdown of each, so you can find the
+        one that fits your life and budget.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="nbhd-grid">
+        {neighborhoods.map((n) => <NeighborhoodCard n={n} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Not sure which neighborhood is right?"
+    text="Tell us how you live — commute, schools, budget, must-haves — and we’ll shortlist the McKinney neighborhoods that actually fit."
+  />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(180deg, var(--cream), var(--bone));
+    padding-block: clamp(2rem, 1.5rem + 4vw, 4.5rem) clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .page-hero h1 { margin: 1rem 0 1.5rem; max-width: 18ch; }
+  .crumbs { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 1.25rem; }
+  .crumbs a { color: var(--clay-deep); text-decoration: none; }
+  .crumbs span[aria-hidden] { margin: 0 0.5rem; color: var(--line); }
+  .nbhd-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  @media (min-width: 620px) { .nbhd-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1040px) { .nbhd-grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

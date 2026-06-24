@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { webPageSchema, breadcrumbSchema, faqSchema } from '../data/schema';
+
+const title = 'McKinney, TX Schools & ISD Guide | Districts & Zones';
+const description =
+  'Understand McKinney, Texas schools — McKinney ISD, Prosper ISD, Frisco ISD, and Allen ISD all serve parts of the city. Learn how attendance zones affect where you buy.';
+
+const districts = [
+  { name: 'McKinney ISD', p: 'Serves most of McKinney with a mix of long-established and newer campuses, strong athletics and arts, and several nationally recognized programs. Covers the historic core, much of Stonebridge Ranch, Adriatica, and Tucker Hill.' },
+  { name: 'Prosper ISD', p: 'One of the fastest-growing, highly rated districts in North Texas, serving western and northern sections of McKinney. Known for new facilities and rising academic and athletic profiles.' },
+  { name: 'Frisco ISD', p: 'Highly regarded district serving parts of southwest McKinney, including much of Craig Ranch. Known for smaller high schools and strong college readiness.' },
+  { name: 'Allen ISD', p: 'Serves limited southern portions near the McKinney–Allen border. A large, high-performing district with renowned programs.' },
+];
+
+const faqs = [
+  { q: 'What school district is McKinney, TX in?', a: 'McKinney is served by four districts depending on location: McKinney ISD covers most of the city, while Prosper ISD, Frisco ISD, and Allen ISD serve specific western, southwest, and southern sections. Because boundaries cut through neighborhoods, the only reliable way to confirm a school is to check the exact address.' },
+  { q: 'How do I find the school zone for a specific McKinney address?', a: 'Each district publishes an attendance-zone lookup by address, and zones can change with new campuses and growth. Never rely on a listing’s school claim alone — we verify current zoning for any home you’re seriously considering before you make an offer.' },
+  { q: 'Which McKinney neighborhoods have the best schools?', a: 'Several McKinney neighborhoods feed into highly rated campuses across McKinney ISD, Prosper ISD, and Frisco ISD, but “best” depends on your child’s needs and the specific zone. We can match your priorities — academics, programs, commute — to neighborhoods and verify the exact campuses each home feeds into.' },
+];
+
+const schemas = [
+  webPageSchema({ title, description, path: '/schools' }),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Schools', path: '/schools' }]),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <PageHero
+    eyebrow="Schools & Education"
+    title="McKinney schools, decoded."
+    lede="McKinney is served by four different school districts — and the boundaries don’t always follow neighborhood lines. Here’s how it works, and why verifying the zone for a specific address matters before you buy."
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'Schools' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">The Districts</p>
+      <h2>Four districts, one city</h2>
+      <div class="districts">
+        {districts.map((d) => (
+          <div class="district card">
+            <h3>{d.name}</h3>
+            <p>{d.p}</p>
+          </div>
+        ))}
+      </div>
+      <p class="callout">
+        <strong>Important:</strong> District and campus assignments are set by each
+        ISD and can change. A home’s marketing materials are not an authoritative
+        source — we confirm the current, official attendance zone for any address
+        before you commit.
+      </p>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} heading="McKinney Schools FAQs" />
+  <CtaBand heading="Buying for the schools?" text="Tell us the districts or campuses you’re targeting and we’ll match you to neighborhoods — then verify the exact zone for every home you tour." />
+</BaseLayout>
+
+<style>
+  .districts { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 2.5rem; }
+  .district { padding: 1.75rem; }
+  .district h3 { font-size: var(--step-1); margin-bottom: 0.65rem; }
+  .district p { color: var(--ink-soft); font-size: 0.97rem; }
+  .callout {
+    margin-top: 2rem;
+    padding: 1.5rem 1.75rem;
+    background: color-mix(in srgb, var(--clay) 10%, var(--cream));
+    border-left: 3px solid var(--clay);
+    border-radius: var(--radius);
+    color: var(--ink-soft);
+  }
+  .callout strong { color: var(--clay-deep); }
+  @media (min-width: 760px) { .districts { grid-template-columns: repeat(2, 1fr); } }
+</style>

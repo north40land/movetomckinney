@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NeighborhoodCard from '../components/NeighborhoodCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, neighborhoods, siteFaqs } from '../data/site';
+import { faqSchema, webPageSchema } from '../data/schema';
+
+const title = 'McKinney, TX Real Estate | Homes for Sale & Neighborhood Guides';
+const description =
+  'Your hyperlocal guide to McKinney, Texas real estate. Explore Stonebridge Ranch, Craig Ranch, Adriatica Village & historic downtown, see current market data, and work with North Realty Group TX to buy or sell.';
+
+const stats = [
+  { value: '#1', label: 'Best Place to Live in America (Money magazine)' },
+  { value: '200K+', label: 'Residents in one of the fastest-growing U.S. cities' },
+  { value: '35 min', label: 'To downtown Dallas via US-75' },
+  { value: 'A-rated', label: 'McKinney ISD schools across the city' },
+];
+
+const schemas = [
+  webPageSchema({ title, description, path: '/' }),
+  faqSchema(siteFaqs),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow rise" style="animation-delay: 0.05s">McKinney · Collin County · Texas</p>
+      <h1 class="hero-title rise" style="animation-delay: 0.12s">
+        Find your home in <em>Unique&nbsp;by&nbsp;Nature</em> McKinney.
+      </h1>
+      <p class="lede hero-lede rise" style="animation-delay: 0.2s">
+        From the historic downtown square to resort-style Stonebridge Ranch, McKinney
+        is a collection of distinct neighborhoods — each with its own character, price
+        point, and pace. We help you find the one that fits.
+      </p>
+      <div class="hero-actions rise" style="animation-delay: 0.28s">
+        <a href="/neighborhoods" class="btn btn--primary">Explore Neighborhoods</a>
+        <a href="/home-value" class="btn btn--ghost">What's My Home Worth?</a>
+      </div>
+      <dl class="hero-stats rise" style="animation-delay: 0.36s">
+        {stats.map((s) => (
+          <div class="hero-stat">
+            <dt>{s.value}</dt>
+            <dd>{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section intro">
+    <div class="wrap intro-grid">
+      <div>
+        <p class="eyebrow">Why McKinney</p>
+        <h2>A historic Texas town that keeps winning “best place to live.”</h2>
+      </div>
+      <div class="intro-body">
+        <p>
+          McKinney blends a nationally celebrated historic downtown with top-rated
+          schools, a booming job market, and neighborhoods that range from charming
+          Craftsman bungalows to gated golf-course estates. It's more affordable than
+          neighboring Frisco and Plano — yet just as connected to everything that makes
+          North Texas thrive.
+        </p>
+        <p>
+          We're not a national portal guessing at zip codes. We live and work these
+          streets, and we'll tell you the honest story behind every neighborhood —
+          the traffic, the schools, the resale, all of it.
+        </p>
+        <p><a href="/about" class="text-link">Meet your McKinney agent →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEIGHBORHOODS -->
+  <section class="section neighborhoods" id="neighborhoods">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The Neighborhoods</p>
+          <h2>Where do you want to wake up?</h2>
+        </div>
+        <a href="/neighborhoods" class="btn btn--ghost">View all areas</a>
+      </div>
+      <div class="nbhd-grid">
+        {neighborhoods.map((n) => <NeighborhoodCard n={n} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PATHS -->
+  <section class="section paths">
+    <div class="wrap paths-grid">
+      <article class="path-card card">
+        <p class="eyebrow">For Buyers</p>
+        <h3>Buy in McKinney with someone who knows it cold.</h3>
+        <p>Neighborhood matchmaking, school-zone clarity, new-construction
+          negotiation, and a clear plan from pre-approval to keys.</p>
+        <a href="/buyers" class="text-link">Start your home search →</a>
+      </article>
+      <article class="path-card card">
+        <p class="eyebrow">For Sellers</p>
+        <h3>Sell for more, with less stress.</h3>
+        <p>Hyperlocal pricing, professional marketing, and a proven process
+          that gets McKinney homes sold for top dollar.</p>
+        <a href="/sellers" class="text-link">See our selling strategy →</a>
+      </article>
+    </div>
+  </section>
+
+  <Faq faqs={siteFaqs} heading="McKinney Real Estate, Answered" />
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(110% 80% at 100% 0%, color-mix(in srgb, var(--forest-light) 18%, transparent), transparent 60%),
+      linear-gradient(180deg, var(--cream), var(--bone));
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .hero-inner { padding-block: clamp(3rem, 2rem + 7vw, 7rem) clamp(2.5rem, 2rem + 4vw, 5rem); }
+  .hero-title {
+    font-size: var(--step-5);
+    margin-top: 1.25rem;
+    max-width: 16ch;
+  }
+  .hero-title em { font-style: italic; color: var(--clay); font-weight: 400; }
+  .hero-lede { margin-top: 1.75rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 2rem;
+    margin-top: clamp(2.5rem, 2rem + 3vw, 4rem);
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .hero-stat dt {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    color: var(--forest);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .hero-stat dd { margin-top: 0.5rem; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.4; }
+
+  .intro-grid { display: grid; gap: 2rem; }
+  .intro-body p + p { margin-top: 1.1rem; }
+  .text-link { font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--clay-soft); }
+  .text-link:hover { border-color: var(--forest); }
+
+  .neighborhoods { background: var(--bone-deep); }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+  }
+  .nbhd-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .paths-grid { display: grid; gap: 1.5rem; }
+  .path-card { padding: clamp(1.75rem, 1.5rem + 1vw, 2.75rem); }
+  .path-card h3 { margin: 0.75rem 0 1rem; }
+  .path-card p { color: var(--ink-soft); margin-bottom: 1.5rem; }
+
+  @media (min-width: 620px) {
+    .nbhd-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 880px) {
+    .intro-grid { grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+    .paths-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1040px) {
+    .nbhd-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

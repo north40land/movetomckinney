@@ -1,0 +1,39 @@
+---
+export interface Props {
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  crumbs?: { name: string; path?: string }[];
+}
+const { eyebrow, title, lede, crumbs = [] } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        {crumbs.map((c, i) => (
+          <>
+            {c.path ? <a href={c.path}>{c.name}</a> : <span>{c.name}</span>}
+            {i < crumbs.length - 1 && <span aria-hidden="true">/</span>}
+          </>
+        ))}
+      </nav>
+    )}
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    background: linear-gradient(180deg, var(--cream), var(--bone));
+    padding-block: clamp(2rem, 1.5rem + 4vw, 4.5rem) clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .page-hero h1 { margin: 1rem 0 1.25rem; max-width: 20ch; }
+  .crumbs { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 1.25rem; }
+  .crumbs a { color: var(--clay-deep); text-decoration: none; }
+  .crumbs span[aria-hidden] { margin: 0 0.5rem; color: var(--line); }
+</style>

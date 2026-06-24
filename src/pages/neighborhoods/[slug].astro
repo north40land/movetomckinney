@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { neighborhoods } from '../../data/site';
+import {
+  webPageSchema,
+  breadcrumbSchema,
+  placeSchema,
+  faqSchema,
+} from '../../data/schema';
+
+export function getStaticPaths() {
+  return neighborhoods.map((n) => ({ params: { slug: n.slug }, props: { n } }));
+}
+
+const { n } = Astro.props;
+const path = `/neighborhoods/${n.slug}`;
+const title = `${n.name}, McKinney TX | Homes, Schools & Neighborhood Guide`;
+const description = `${n.blurb} Explore ${n.name} home prices (${n.priceRange}), schools, lifestyle, and what it’s really like to live here — from your local McKinney real estate experts.`;
+
+const schemas = [
+  webPageSchema({ title, description, path }),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Neighborhoods', path: '/neighborhoods' },
+    { name: n.name, path },
+  ]),
+  placeSchema(n),
+  faqSchema(n.faqs),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <article>
+    <section class="nb-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span>
+          <a href="/neighborhoods">Neighborhoods</a> <span aria-hidden="true">/</span>
+          <span>{n.name}</span>
+        </nav>
+        <p class="eyebrow">{n.vibe}</p>
+        <h1>{n.name}</h1>
+        <p class="lede">{n.blurb}</p>
+        <div class="nb-pills">
+          <span class="pill"><strong>Price range</strong> {n.priceRange}</span>
+          <span class="pill"><strong>Schools</strong> {n.schools.join(' · ')}</span>
+          <span class="pill"><strong>Best for</strong> {n.bestFor}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section nb-body">
+      <div class="wrap nb-layout">
+        <div class="nb-main">
+          <h2>Living in {n.name}</h2>
+          <p class="nb-desc">{n.description}</p>
+
+          <h3>What residents love</h3>
+          <ul class="nb-highlights">
+            {n.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+
+          <h3>Schools</h3>
+          <p>
+            {n.name} is served by {n.schools.join(' and ')}. School attendance zones
+            in McKinney can cut through individual neighborhoods, so always confirm the
+            exact zoning for a specific address.
+            <a href="/schools" class="text-link">See our McKinney schools guide →</a>
+          </p>
+        </div>
+
+        <aside class="nb-aside">
+          <div class="aside-card card">
+            <h3>Thinking about {n.shortName}?</h3>
+            <p>Get current listings, off-market opportunities, and an honest take on
+              value before you tour.</p>
+            <a href="/contact" class="btn btn--clay">Talk to a Local Agent</a>
+            <a href="/home-value" class="btn btn--ghost">Value My Current Home</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <Faq faqs={n.faqs} heading={`${n.name} — Questions Buyers Ask`} />
+  </article>
+
+  <CtaBand heading={`Your guide to ${n.name} starts here.`} />
+</BaseLayout>
+
+<style>
+  .nb-hero {
+    background: linear-gradient(180deg, var(--cream), var(--bone));
+    padding-block: clamp(2rem, 1.5rem + 4vw, 4rem) clamp(1.75rem, 1.5rem + 2vw, 3rem);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nb-hero h1 { margin: 1rem 0 1.25rem; }
+  .crumbs { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 1.25rem; }
+  .crumbs a { color: var(--clay-deep); text-decoration: none; }
+  .crumbs span[aria-hidden] { margin: 0 0.5rem; color: var(--line); }
+  .nb-pills { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.75rem; }
+  .pill {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.9rem;
+  }
+  .pill strong { color: var(--clay-deep); font-weight: 600; margin-right: 0.35rem; }
+
+  .nb-layout { display: grid; gap: 2.5rem; }
+  .nb-main h2 { margin-bottom: 1rem; }
+  .nb-main h3 { margin: 2rem 0 0.85rem; font-size: var(--step-1); }
+  .nb-desc { font-size: var(--step-1); color: var(--ink-soft); line-height: 1.6; }
+  .nb-highlights { padding-left: 0; list-style: none; display: grid; gap: 0.75rem; }
+  .nb-highlights li { position: relative; padding-left: 1.75rem; color: var(--ink-soft); }
+  .nb-highlights li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--clay);
+  }
+  .text-link { font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--clay-soft); }
+
+  .aside-card { padding: 1.75rem; position: sticky; top: 90px; }
+  .aside-card h3 { font-size: var(--step-1); margin-bottom: 0.75rem; }
+  .aside-card p { color: var(--ink-soft); margin-bottom: 1.5rem; }
+  .aside-card .btn { width: 100%; margin-bottom: 0.75rem; }
+
+  @media (min-width: 940px) {
+    .nb-layout { grid-template-columns: 1.6fr 1fr; gap: 4rem; }
+  }
+</style>

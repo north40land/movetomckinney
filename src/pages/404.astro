@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { neighborhoods } from '../data/site';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you’re looking for isn’t here — but McKinney is full of places to explore."
+  noindex={true}
+>
+  <section class="section nf">
+    <div class="wrap wrap--narrow nf-inner">
+      <p class="eyebrow">404</p>
+      <h1>This street doesn’t exist (yet).</h1>
+      <p class="lede">The page you’re looking for moved or never existed. Let’s get
+        you back on the map.</p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn--primary">Back Home</a>
+        <a href="/neighborhoods" class="btn btn--ghost">Browse Neighborhoods</a>
+      </div>
+      <nav class="nf-links" aria-label="Popular neighborhoods">
+        <p>Popular neighborhoods:</p>
+        <ul>
+          {neighborhoods.map((n) => (
+            <li><a href={`/neighborhoods/${n.slug}`}>{n.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { min-height: 50vh; display: grid; place-items: center; text-align: center; }
+  .nf h1 { margin: 1rem 0 1.25rem; }
+  .nf-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
+  .nf-links { margin-top: 3rem; }
+  .nf-links p { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+  .nf-links ul { list-style: none; padding: 0; margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; justify-content: center; }
+  .nf-links a { font-weight: 600; text-decoration: none; }
+</style>

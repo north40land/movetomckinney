@@ -1,0 +1,133 @@
+---
+import { site, neighborhoods } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <span class="brand-name">McKinney Living</span>
+      <p class="footer-tag">{site.tagline}</p>
+      <p class="footer-contact">
+        <a href={`tel:${site.agent.phone}`}>{site.agent.phoneDisplay}</a><br />
+        <a href={`mailto:${site.agent.email}`}>{site.agent.email}</a>
+      </p>
+      <div class="footer-social">
+        <a href={site.social.facebook} aria-label="Facebook" rel="noopener" target="_blank">Facebook</a>
+        <a href={site.social.instagram} aria-label="Instagram" rel="noopener" target="_blank">Instagram</a>
+        <a href={site.social.linkedin} aria-label="LinkedIn" rel="noopener" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+
+    <nav class="footer-col" aria-label="Neighborhoods">
+      <h4>Neighborhoods</h4>
+      <ul>
+        {neighborhoods.map((n) => (
+          <li><a href={`/neighborhoods/${n.slug}`}>{n.name}</a></li>
+        ))}
+        <li><a href="/neighborhoods">All neighborhoods</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Explore">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="/buyers">Buying in McKinney</a></li>
+        <li><a href="/sellers">Selling Your Home</a></li>
+        <li><a href="/market-report">Market Report</a></li>
+        <li><a href="/schools">Schools &amp; ISD</a></li>
+        <li><a href="/blog">The Journal</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-col footer-cta">
+      <h4>What's your home worth?</h4>
+      <p>Get a free, no-obligation McKinney home valuation.</p>
+      <a href="/home-value" class="btn btn--clay">Get Home Value</a>
+    </div>
+  </div>
+
+  <div class="wrap footer-legal">
+    <p>{site.fairHousing}</p>
+    <p>
+      &copy; {year} {site.legalName}. All rights reserved.
+      Each office is independently owned and operated.
+      <a href="/privacy">Privacy Policy</a> · <a href="/sitemap-index.xml">Sitemap</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--forest-deep);
+    color: var(--bone-deep);
+    padding-block: clamp(2.5rem, 2rem + 3vw, 4rem) 1.5rem;
+    margin-top: 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .footer-brand .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--cream);
+  }
+  .footer-tag {
+    color: var(--clay-soft);
+    margin-top: 0.35rem;
+    font-style: italic;
+    font-family: var(--font-display);
+  }
+  .footer-contact { margin-top: 1.25rem; line-height: 1.9; }
+  .footer-contact a { color: var(--bone); text-decoration: none; }
+  .footer-contact a:hover { color: var(--clay-soft); }
+  .footer-social {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .footer-social a { color: var(--bone-deep); text-decoration: none; }
+  .footer-social a:hover { color: var(--clay-soft); }
+
+  .footer-col h4 {
+    color: var(--cream);
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+  .footer-col a { color: var(--bone-deep); text-decoration: none; font-size: 0.96rem; }
+  .footer-col a:hover { color: var(--clay-soft); }
+  .footer-cta p { color: var(--bone-deep); margin-bottom: 1.25rem; font-size: 0.96rem; }
+
+  .footer-legal {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(246, 241, 231, 0.14);
+    font-size: 0.78rem;
+    color: rgba(236, 228, 212, 0.65);
+    line-height: 1.7;
+  }
+  .footer-legal a { color: rgba(236, 228, 212, 0.85); }
+  .footer-legal p + p { margin-top: 0.75rem; }
+
+  @media (min-width: 640px) {
+    .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (min-width: 920px) {
+    .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; }
+    .footer-brand { grid-column: auto; }
+  }
+</style>

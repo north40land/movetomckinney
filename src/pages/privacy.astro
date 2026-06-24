@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+
+const title = 'Privacy Policy';
+const description =
+  'Privacy policy for McKinney Living, operated by North Realty Group TX — how we collect, use, and protect your information.';
+---
+
+<BaseLayout title={title} description={description} noindex={true}>
+  <PageHero
+    eyebrow="Legal"
+    title="Privacy Policy"
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'Privacy' }]}
+  />
+  <section class="section">
+    <div class="wrap wrap--narrow legal-body">
+      <p><em>This is a starter privacy policy template. Have it reviewed by qualified
+        legal counsel and tailored to your actual data practices before publishing.</em></p>
+
+      <h2>Information we collect</h2>
+      <p>When you submit a contact or home-value form, we collect the information you
+        provide — such as your name, email, phone number, and property details — solely
+        to respond to your inquiry and provide real estate services.</p>
+
+      <h2>How we use your information</h2>
+      <p>We use your information to respond to requests, prepare valuations and market
+        reports, and communicate about real estate services. We do not sell your
+        personal information.</p>
+
+      <h2>Cookies &amp; analytics</h2>
+      <p>This site may use cookies and analytics tools to understand traffic and improve
+        the experience. You can control cookies through your browser settings.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about this policy? Contact {site.agent.name} at
+        <a href={`mailto:${site.agent.email}`}>{site.agent.email}</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-body h2 { font-size: var(--step-1); margin: 2rem 0 0.75rem; }
+  .legal-body p { color: var(--ink-soft); margin-bottom: 1rem; }
+</style>

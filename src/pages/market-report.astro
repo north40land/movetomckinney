@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { webPageSchema, breadcrumbSchema, faqSchema } from '../data/schema';
+
+const title = 'McKinney, TX Housing Market Report | Prices & Trends';
+const description =
+  'Current McKinney, Texas real estate market data — median home prices, inventory, days on market, and price trends by neighborhood. Updated insight from local experts.';
+
+// NOTE: These figures are illustrative placeholders. Wire them to a live MLS/
+// market data source (or update monthly) before publishing real numbers.
+const metrics = [
+  { label: 'Median sale price', value: '$485K', note: 'Across all McKinney home types' },
+  { label: 'Median price / sq ft', value: '$215', note: 'Varies widely by neighborhood' },
+  { label: 'Median days on market', value: '38', note: 'From list to under contract' },
+  { label: 'Months of inventory', value: '2.6', note: 'Below 6 = seller-leaning market' },
+];
+
+const neighborhoodTable = [
+  { name: 'Historic Downtown', median: '$525K', trend: 'Steady, low inventory' },
+  { name: 'Stonebridge Ranch', median: '$560K', trend: 'Strong demand' },
+  { name: 'Craig Ranch', median: '$495K', trend: 'Active, newer stock' },
+  { name: 'Adriatica Village', median: '$700K+', trend: 'Limited supply' },
+  { name: 'Tucker Hill', median: '$640K', trend: 'Design-controlled, stable' },
+];
+
+const faqs = [
+  { q: 'Is the McKinney housing market a buyer’s or seller’s market right now?', a: 'McKinney generally runs as a balanced-to-seller-leaning market, with inventory below the six months that typically marks a buyer’s market. Conditions differ by neighborhood and price point — entry-level homes in strong school zones move faster than luxury or unique properties. Ask us for a current report on your specific area.' },
+  { q: 'Are McKinney home prices going up or down?', a: 'McKinney has seen strong long-term appreciation driven by population growth, job expansion, and limited land. Month-to-month, prices fluctuate with interest rates and seasonality. The most reliable read is neighborhood-level data over a 6–12 month window rather than headline city averages.' },
+  { q: 'How often is this McKinney market data updated?', a: 'We refresh our market insight regularly and can prepare a custom, up-to-the-week report for any McKinney neighborhood or your specific street. Reach out for the latest numbers tied to your home or target area.' },
+];
+
+const schemas = [
+  webPageSchema({ title, description, path: '/market-report' }),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Market Report', path: '/market-report' }]),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <PageHero
+    eyebrow="Market Data"
+    title="The McKinney market, in plain numbers."
+    lede="Headlines about the national housing market rarely match what’s happening on your street. Here’s a clearer, hyperlocal read on McKinney — and how to get numbers tied to your exact neighborhood."
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'Market Report' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="metrics">
+        {metrics.map((m) => (
+          <div class="metric card">
+            <span class="metric-value">{m.value}</span>
+            <span class="metric-label">{m.label}</span>
+            <span class="metric-note">{m.note}</span>
+          </div>
+        ))}
+      </div>
+      <p class="disclaimer">
+        Figures shown are illustrative snapshots of the McKinney market and change
+        frequently. <a href="/contact">Request a current, address-specific report →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight table-section">
+    <div class="wrap">
+      <h2>Median prices by neighborhood</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Neighborhood</th><th scope="col">Approx. median</th><th scope="col">Trend</th></tr>
+          </thead>
+          <tbody>
+            {neighborhoodTable.map((r) => (
+              <tr>
+                <th scope="row"><a href="/neighborhoods">{r.name}</a></th>
+                <td>{r.median}</td>
+                <td>{r.trend}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} heading="McKinney Market FAQs" />
+  <CtaBand heading="Want a report for your exact street?" text="We’ll prepare a free, current market analysis tied to your home or target neighborhood — real comps, not an automated estimate." />
+</BaseLayout>
+
+<style>
+  .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .metric { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.35rem; }
+  .metric-value { font-family: var(--font-display); font-size: var(--step-3); color: var(--forest); font-weight: 600; line-height: 1; }
+  .metric-label { font-weight: 600; margin-top: 0.35rem; }
+  .metric-note { font-size: 0.85rem; color: var(--ink-soft); }
+  .disclaimer { margin-top: 1.5rem; font-size: 0.9rem; color: var(--ink-soft); }
+  .table-section { background: var(--bone-deep); }
+  .table-wrap { overflow-x: auto; margin-top: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; background: var(--cream); border-radius: var(--radius-lg); overflow: hidden; }
+  th, td { text-align: left; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line-soft); }
+  thead th { background: var(--forest); color: var(--cream); font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  tbody th[scope='row'] a { color: var(--forest); font-weight: 600; text-decoration: none; }
+  @media (min-width: 760px) { .metrics { grid-template-columns: repeat(4, 1fr); } }
+</style>

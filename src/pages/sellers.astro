@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { webPageSchema, breadcrumbSchema, faqSchema } from '../data/schema';
+
+const title = 'Selling Your Home in McKinney, TX | Seller’s Guide';
+const description =
+  'Sell your McKinney, Texas home for top dollar with hyperlocal pricing, professional marketing, and a proven process. Get a free home valuation from North Realty Group TX.';
+
+const pillars = [
+  { h: 'Hyperlocal pricing', p: 'We price to your street and school zone — not a zip-code average. Right pricing in the first two weeks drives the strongest offers.' },
+  { h: 'Listing-ready prep', p: 'Our stager-and-photographer game plan tells you exactly what to fix, paint, or skip for the highest return on the least spend.' },
+  { h: 'Magazine-grade marketing', p: 'Professional photography, video, drone where it helps, and syndication across every major portal plus our local audience.' },
+  { h: 'Negotiation that protects you', p: 'We vet buyers and financing, manage inspections and appraisals, and negotiate to keep your net — not just your price — intact.' },
+];
+
+const faqs = [
+  { q: 'How much is my McKinney home worth?', a: 'Your home’s value depends on its exact location, school zone, condition, lot, upgrades, and current neighborhood inventory — not a one-size-fits-all estimate. The most accurate way to know is a professional comparative market analysis. You can request a free, no-obligation valuation and we’ll walk you through the numbers.' },
+  { q: 'What does it cost to sell a home in McKinney?', a: 'Typical seller costs include agent compensation (negotiable), title and escrow fees, any agreed buyer credits, and prorated taxes. We provide a clear net-sheet up front so you know your estimated proceeds before you list — no surprises at closing.' },
+  { q: 'How long does it take to sell a home in McKinney?', a: 'It depends on price point, neighborhood, and how the home is prepared and priced. Well-prepared, correctly priced homes in strong school zones often go under contract quickly, while luxury and unique properties can take longer to find the right buyer. We’ll give you a realistic timeline for your specific home.' },
+  { q: 'Should I sell before I buy, or buy before I sell?', a: 'Both paths work depending on your equity, financing, and risk tolerance. Options include a sale contingency, a bridge or HELOC, or a leaseback after closing. We map your specific situation so you’re never forced into a bad move on either side.' },
+];
+
+const schemas = [
+  webPageSchema({ title, description, path: '/sellers' }),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Sellers', path: '/sellers' }]),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <PageHero
+    eyebrow="For Sellers"
+    title="Sell for more, with less stress."
+    lede="Your home is probably your largest asset. Our hyperlocal pricing and marketing get McKinney homes sold for top dollar — and we manage the details so you don’t have to."
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'Sellers' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Our Approach</p>
+      <h2>What gets a McKinney home sold for more</h2>
+      <div class="pillars">
+        {pillars.map((p) => (
+          <div class="pillar card">
+            <h3>{p.h}</h3>
+            <p>{p.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section value-band">
+    <div class="wrap wrap--narrow value-inner">
+      <h2>What's your McKinney home worth today?</h2>
+      <p>Get a free, no-obligation valuation based on real, current neighborhood
+        data — not an automated guess.</p>
+      <a href="/home-value" class="btn btn--clay">Get My Free Home Value</a>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} heading="McKinney Home Seller FAQs" />
+  <CtaBand heading="Thinking about selling in McKinney?" />
+</BaseLayout>
+
+<style>
+  .pillars { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 2.5rem; }
+  .pillar { padding: 1.75rem; }
+  .pillar h3 { font-size: var(--step-1); margin-bottom: 0.65rem; }
+  .pillar p { color: var(--ink-soft); font-size: 0.97rem; }
+  .value-band { background: var(--bone-deep); text-align: center; }
+  .value-inner p { color: var(--ink-soft); margin: 1rem 0 2rem; font-size: var(--step-1); }
+  @media (min-width: 760px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+</style>

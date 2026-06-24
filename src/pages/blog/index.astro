@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+import { webPageSchema, breadcrumbSchema } from '../../data/schema';
+
+const title = 'The McKinney Journal | Local Real Estate Insights & Guides';
+const description =
+  'Honest, local insight on McKinney, Texas real estate — neighborhood guides, market trends, buying and selling tips, and relocation advice from North Realty Group TX.';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const schemas = [
+  webPageSchema({ title, description, path: '/blog', type: 'CollectionPage' }),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Journal', path: '/blog' }]),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <PageHero
+    eyebrow="The Journal"
+    title="McKinney living, written by a local."
+    lede="Neighborhood deep-dives, market reality checks, and straight-talk guides for buying and selling in McKinney, Texas."
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'Journal' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="post-grid">
+        {posts.map((post) => (
+          <article class="post-card card">
+            <a href={`/blog/${post.slug}`} class="post-link">
+              <div class="post-art" aria-hidden="true"><span>{post.data.category}</span></div>
+              <div class="post-body">
+                <span class="post-cat">{post.data.category}</span>
+                <h2>{post.data.title}</h2>
+                <p>{post.data.description}</p>
+                <time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .post-grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem; }
+  .post-card { overflow: hidden; }
+  .post-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .post-link { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); height: 100%; }
+  .post-art {
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(120% 120% at 85% 0%, var(--forest-light), var(--forest-deep));
+    display: grid; place-items: center;
+  }
+  .post-art span {
+    font-family: var(--font-display); color: var(--clay-soft); font-size: 1.4rem; font-style: italic;
+  }
+  .post-body { padding: 1.75rem; }
+  .post-cat { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--clay-deep); font-weight: 600; }
+  .post-body h2 { font-size: var(--step-2); margin: 0.6rem 0 0.75rem; }
+  .post-body p { color: var(--ink-soft); font-size: 0.97rem; margin-bottom: 1rem; }
+  .post-body time { font-size: 0.85rem; color: var(--ink-soft); }
+  @media (min-width: 720px) { .post-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>

@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import { webPageSchema, breadcrumbSchema } from '../data/schema';
+
+const title = 'Contact | McKinney Real Estate — North Realty Group TX';
+const description =
+  'Contact your McKinney, Texas real estate experts at North Realty Group TX. Call, email, or send a message to start buying or selling — no pressure, just straight answers.';
+
+const schemas = [
+  webPageSchema({ title, description, path: '/contact', type: 'ContactPage' }),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <PageHero
+    eyebrow="Contact"
+    title="Let’s talk McKinney."
+    lede="Buying, selling, or just exploring — reach out and get honest, local answers. No pressure, no spam."
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'Contact' }]}
+  />
+
+  <section class="section">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <h2>Reach out directly</h2>
+        <ul class="contact-list">
+          <li>
+            <span class="ci-label">Call or text</span>
+            <a href={`tel:${site.agent.phone}`}>{site.agent.phoneDisplay}</a>
+          </li>
+          <li>
+            <span class="ci-label">Email</span>
+            <a href={`mailto:${site.agent.email}`}>{site.agent.email}</a>
+          </li>
+          <li>
+            <span class="ci-label">Office</span>
+            <span>{site.office.streetAddress}<br />{site.office.addressLocality}, {site.office.addressRegion} {site.office.postalCode}</span>
+          </li>
+        </ul>
+        <div class="contact-social">
+          <a href={site.social.facebook} rel="noopener" target="_blank">Facebook</a>
+          <a href={site.social.instagram} rel="noopener" target="_blank">Instagram</a>
+          <a href={site.social.linkedin} rel="noopener" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap card">
+        <h2>Send a message</h2>
+        <!--
+          This form posts nowhere yet. Wire `action` to your handler:
+          Formspree, Netlify Forms, Supabase Edge Function, or a GHL webhook.
+          Add a hidden honeypot + reCAPTCHA before going live.
+        -->
+        <form class="contact-form" action="#" method="POST" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="intent">I’m interested in</label>
+            <select id="intent" name="intent">
+              <option>Buying a home in McKinney</option>
+              <option>Selling my McKinney home</option>
+              <option>A home value estimate</option>
+              <option>A specific neighborhood</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5"></textarea>
+          </div>
+          <!-- Honeypot (hidden from humans) -->
+          <input type="text" name="company" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <button type="submit" class="btn btn--clay">Send Message</button>
+          <p class="form-note">By submitting, you agree to be contacted about your inquiry. We never sell your information.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid { display: grid; gap: 2.5rem; }
+  .contact-list { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 1.5rem; }
+  .contact-list li { display: grid; gap: 0.25rem; }
+  .ci-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--clay-deep); font-weight: 600; }
+  .contact-list a { font-size: var(--step-1); color: var(--forest); text-decoration: none; font-weight: 600; }
+  .contact-social { display: flex; gap: 1.25rem; margin-top: 1.5rem; font-size: 0.9rem; }
+
+  .contact-form-wrap { padding: clamp(1.5rem, 1.25rem + 1vw, 2.5rem); }
+  .contact-form { margin-top: 1.5rem; display: grid; gap: 1.25rem; }
+  .field { display: grid; gap: 0.4rem; }
+  .field-row { display: grid; gap: 1.25rem; }
+  label { font-weight: 600; font-size: 0.9rem; }
+  input, select, textarea {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    padding: 0.8rem 0.9rem;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bone);
+    color: var(--ink);
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--clay); outline: none; }
+  .form-note { font-size: 0.82rem; color: var(--ink-soft); }
+  @media (min-width: 560px) { .field-row { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 920px) { .contact-grid { grid-template-columns: 1fr 1.3fr; gap: 4rem; } }
+</style>

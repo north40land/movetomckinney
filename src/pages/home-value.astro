@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { webPageSchema, breadcrumbSchema } from '../data/schema';
+
+const title = 'What’s My McKinney Home Worth? | Free Home Valuation';
+const description =
+  'Get a free, no-obligation valuation of your McKinney, Texas home — based on real, current neighborhood comps, not an automated guess. From North Realty Group TX.';
+
+const schemas = [
+  webPageSchema({ title, description, path: '/home-value' }),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Home Value', path: '/home-value' }]),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={schemas}>
+  <PageHero
+    eyebrow="Free Valuation"
+    title="What’s your McKinney home really worth?"
+    lede="Automated estimates miss what makes your home unique — your upgrades, your lot, your exact school zone. Get a real valuation built on current neighborhood comps."
+    crumbs={[{ name: 'Home', path: '/' }, { name: 'Home Value' }]}
+  />
+
+  <section class="section">
+    <div class="wrap value-grid">
+      <div class="value-why">
+        <h2>Why a real valuation beats a Zestimate</h2>
+        <ul class="why-list">
+          <li><strong>Hyperlocal comps.</strong> We use recent sales on your street and school zone — not a regional model.</li>
+          <li><strong>Your home’s specifics.</strong> Renovations, lot, view, and condition that algorithms can’t see.</li>
+          <li><strong>Current market timing.</strong> Inventory and demand shift monthly; we price to today, not last quarter.</li>
+          <li><strong>No obligation.</strong> It’s genuinely free, with zero pressure to list.</li>
+        </ul>
+      </div>
+
+      <div class="value-form-wrap card">
+        <h2>Request your free report</h2>
+        <!-- Wire `action` to your CRM/handler (GHL webhook, Supabase, Formspree). -->
+        <form class="value-form" action="#" method="POST" novalidate>
+          <div class="field">
+            <label for="address">Property address</label>
+            <input id="address" name="address" type="text" autocomplete="street-address" placeholder="123 Main St, McKinney, TX 75069" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="timeline">When are you thinking of selling?</label>
+            <select id="timeline" name="timeline">
+              <option>Just curious</option>
+              <option>0–3 months</option>
+              <option>3–6 months</option>
+              <option>6–12 months</option>
+              <option>More than a year</option>
+            </select>
+          </div>
+          <input type="text" name="company" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <button type="submit" class="btn btn--clay">Get My Home Value</button>
+          <p class="form-note">Free and no-obligation. We’ll never sell your information.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .value-grid { display: grid; gap: 2.5rem; align-items: start; }
+  .why-list { list-style: none; padding: 0; margin-top: 1.5rem; display: grid; gap: 1.25rem; }
+  .why-list li { position: relative; padding-left: 1.75rem; color: var(--ink-soft); }
+  .why-list li::before { content: '✦'; position: absolute; left: 0; color: var(--clay); }
+  .why-list strong { color: var(--ink); }
+  .value-form-wrap { padding: clamp(1.5rem, 1.25rem + 1vw, 2.5rem); }
+  .value-form { margin-top: 1.5rem; display: grid; gap: 1.25rem; }
+  .field { display: grid; gap: 0.4rem; }
+  .field-row { display: grid; gap: 1.25rem; }
+  label { font-weight: 600; font-size: 0.9rem; }
+  input, select { font-family: var(--font-body); font-size: 1rem; padding: 0.8rem 0.9rem; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--bone); color: var(--ink); width: 100%; }
+  input:focus, select:focus { border-color: var(--clay); outline: none; }
+  .form-note { font-size: 0.82rem; color: var(--ink-soft); }
+  @media (min-width: 560px) { .field-row { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 920px) { .value-grid { grid-template-columns: 1fr 1.2fr; gap: 4rem; } }
+</style>
